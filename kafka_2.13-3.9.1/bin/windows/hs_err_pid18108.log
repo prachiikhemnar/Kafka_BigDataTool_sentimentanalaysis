@@ -1,0 +1,202 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 2048 bytes for Failed to allocate _fine_grain_entries.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (heapRegionRemSet.cpp:270), pid=18108, tid=5980
+#
+# JRE version:  (11.0.28+6) (build )
+# Java VM: OpenJDK 64-Bit Server VM (11.0.28+6, mixed mode, sharing, tiered, compressed oops, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Xmx1G -Xms1G -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+ExplicitGCInvokesConcurrent -Djava.awt.headless=true -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dkafka.logs.dir=C:\kafka\kafka_2.13-3.9.1/logs -Dlog4j.configuration=file:C:\kafka\kafka_2.13-3.9.1\bin\windows\../../config/log4j.properties kafka.Kafka ..\..\config\server.properties
+
+Host: 12th Gen Intel(R) Core(TM) i5-12450H, 12 cores, 7G,  Windows 11 , 64 bit Build 26100 (10.0.26100.5074)
+Time: Tue Oct 28 00:38:44 2025 India Standard Time elapsed time: 0.059467 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000002dd74767000):  JavaThread "Unknown thread" [_thread_in_vm, id=5980, stack(0x000000e35fc00000,0x000000e35fd00000)]
+
+Stack: [0x000000e35fc00000,0x000000e35fd00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x6448da]
+V  [jvm.dll+0x7d7119]
+V  [jvm.dll+0x7d87f9]
+V  [jvm.dll+0x7d8ef3]
+V  [jvm.dll+0x269105]
+V  [jvm.dll+0x371c82]
+V  [jvm.dll+0x36ead5]
+V  [jvm.dll+0x3027ab]
+V  [jvm.dll+0x3710f9]
+V  [jvm.dll+0x370a92]
+V  [jvm.dll+0x3004c8]
+V  [jvm.dll+0x3015c5]
+V  [jvm.dll+0x7b0647]
+V  [jvm.dll+0x7b1dcf]
+V  [jvm.dll+0x37e319]
+V  [jvm.dll+0x79226f]
+V  [jvm.dll+0x3eebd7]
+V  [jvm.dll+0x3f10d1]
+C  [jli.dll+0x52c0]
+C  [ucrtbase.dll+0x37b0]
+C  [KERNEL32.DLL+0x2e8d7]
+C  [ntdll.dll+0x8d9c]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x000002dd7437afa0, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x000002dd74781000 GCTaskThread "GC Thread#0" [stack: 0x000000e35fd00000,0x000000e35fe00000] [id=10612]
+  0x000002dd7479e000 ConcurrentGCThread "G1 Main Marker" [stack: 0x000000e35fe00000,0x000000e35ff00000] [id=388]
+  0x000002dd747a0800 ConcurrentGCThread "G1 Conc#0" [stack: 0x000000e35ff00000,0x000000e360000000] [id=2724]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffc12cf1327]
+
+VM state:not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x000002dd74761d30] Heap_lock - owner thread: 0x000002dd74767000
+
+Heap address: 0x00000000c0000000, size: 1024 MB, Compressed Oops mode: Non-zero based: 0x00000000c0000000
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (1 events):
+Event: 0.009 Loaded shared library C:\Program Files\jdk-11.0.28+6\bin\zip.dll
+
+
+Dynamic libraries:
+0x00007ff7b5c60000 - 0x00007ff7b5c6e000 	C:\Program Files\jdk-11.0.28+6\bin\java.exe
+0x00007ffca31c0000 - 0x00007ffca3429000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffca2430000 - 0x00007ffca24f9000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffca0570000 - 0x00007ffca0963000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffca0b60000 - 0x00007ffca0cab000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffc8c8d0000 - 0x00007ffc8c8ee000 	C:\Program Files\jdk-11.0.28+6\bin\VCRUNTIME140.dll
+0x00007ffc8b960000 - 0x00007ffc8b977000 	C:\Program Files\jdk-11.0.28+6\bin\jli.dll
+0x00007ffca2990000 - 0x00007ffca2b54000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffc80d00000 - 0x00007ffc80f93000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.5074_none_3e0d6f78e32fd63f\COMCTL32.dll
+0x00007ffca0f60000 - 0x00007ffca0f87000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffca2210000 - 0x00007ffca22b9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffca2120000 - 0x00007ffca214b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffca0cb0000 - 0x00007ffca0ddd000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffca04c0000 - 0x00007ffca0563000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffca23e0000 - 0x00007ffca240f000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffc94c70000 - 0x00007ffc94c7c000 	C:\Program Files\jdk-11.0.28+6\bin\vcruntime140_1.dll
+0x00007ffc59040000 - 0x00007ffc590cd000 	C:\Program Files\jdk-11.0.28+6\bin\msvcp140.dll
+0x00007ffc129e0000 - 0x00007ffc135a3000 	C:\Program Files\jdk-11.0.28+6\bin\server\jvm.dll
+0x00007ffca2150000 - 0x00007ffca2204000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffca2580000 - 0x00007ffca2626000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffca22c0000 - 0x00007ffca23d8000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffca1050000 - 0x00007ffca10c4000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffca1790000 - 0x00007ffca1798000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ffc95020000 - 0x00007ffc95055000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffc8e650000 - 0x00007ffc8e65b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffc9f130000 - 0x00007ffc9f14b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffc8d670000 - 0x00007ffc8d680000 	C:\Program Files\jdk-11.0.28+6\bin\verify.dll
+0x00007ffc9d320000 - 0x00007ffc9d562000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffca2cf0000 - 0x00007ffca306b000 	C:\WINDOWS\System32\combase.dll
+0x00007ffca30a0000 - 0x00007ffca3177000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffc76240000 - 0x00007ffc7627d000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffca0ac0000 - 0x00007ffca0b59000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffc7f300000 - 0x00007ffc7f328000 	C:\Program Files\jdk-11.0.28+6\bin\java.dll
+0x00007ffc8cd50000 - 0x00007ffc8cd5a000 	C:\Program Files\jdk-11.0.28+6\bin\jimage.dll
+0x00007ffc80080000 - 0x00007ffc80098000 	C:\Program Files\jdk-11.0.28+6\bin\zip.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\jdk-11.0.28+6\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.5074_none_3e0d6f78e32fd63f;C:\Program Files\jdk-11.0.28+6\bin\server
+
+VM Arguments:
+jvm_args: -Xmx1G -Xms1G -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+ExplicitGCInvokesConcurrent -Djava.awt.headless=true -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dkafka.logs.dir=C:\kafka\kafka_2.13-3.9.1/logs -Dlog4j.configuration=file:C:\kafka\kafka_2.13-3.9.1\bin\windows\../../config/log4j.properties 
+java_command: kafka.Kafka ..\..\config\server.properties
+java_class_path (initial): C:\kafka\kafka_2.13-3.9.1\libs\activation-1.1.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\aopalliance-repackaged-2.6.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\argparse4j-0.7.0.jar;C:\kafka\kafka_2.13-3.9.1\libs\audience-annotations-0.12.0.jar;C:\kafka\kafka_2.13-3.9.1\libs\caffeine-2.9.3.jar;C:\kafka\kafka_2.13-3.9.1\libs\commons-beanutils-1.9.4.jar;C:\kafka\kafka_2.13-3.9.1\libs\commons-cli-1.4.jar;C:\kafka\kafka_2.13-3.9.1\libs\commons-collections-3.2.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\commons-digester-2.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\commons-io-2.14.0.jar;C:\kafka\kafka_2.13-3.9.1\libs\commons-lang3-3.12.0.jar;C:\kafka\kafka_2.13-3.9.1\libs\commons-logging-1.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\commons-validator-1.7.jar;C:\kafka\kafka_2.13-3.9.1\libs\connect-api-3.9.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\connect-basic-auth-extension-3.9.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\connect-file-3.9.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\connect-json-3.9.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\connect-mirror-3.9.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\connect-mirror-client-3.9.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\connect-runtime-3.9.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\connect-transforms-3.9.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\error_prone_annotations-2.10.0.jar;C:\kafka\kafka_2.13-3.9.1\libs\hk2-api-2.6.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\hk2-locator-2.6.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\hk2-utils-2.6.1.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-annotations-2.16.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-core-2.16.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-databind-2.16.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-dataformat-csv-2.16.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-datatype-jdk8-2.16.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-jaxrs-base-2.16.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-jaxrs-json-provider-2.16.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-module-afterburner-2.16.2.jar;C:\kafka\kafka_2.13-3.9.1\libs\jackson-module-jaxb-
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     bool ExplicitGCInvokesConcurrent              = true                                      {product} {command line}
+     uint G1ConcRefinementThreads                  = 10                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 1073741824                                {product} {command line}
+    uintx InitiatingHeapOccupancyPercent           = 35                                        {product} {command line}
+     bool ManagementServer                         = true                                      {product} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+    uintx MaxGCPauseMillis                         = 20                                        {product} {command line}
+   size_t MaxHeapSize                              = 1073741824                                {product} {command line}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5836300                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122910970                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122910970                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+     bool UseCompressedClassPointers               = true                                 {lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                                 {lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {command line}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\jdk-11.0.28+6
+CLASSPATH="C:\kafka\kafka_2.13-3.9.1\libs\activation-1.1.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\aopalliance-repackaged-2.6.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\argparse4j-0.7.0.jar";"C:\kafka\kafka_2.13-3.9.1\libs\audience-annotations-0.12.0.jar";"C:\kafka\kafka_2.13-3.9.1\libs\caffeine-2.9.3.jar";"C:\kafka\kafka_2.13-3.9.1\libs\commons-beanutils-1.9.4.jar";"C:\kafka\kafka_2.13-3.9.1\libs\commons-cli-1.4.jar";"C:\kafka\kafka_2.13-3.9.1\libs\commons-collections-3.2.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\commons-digester-2.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\commons-io-2.14.0.jar";"C:\kafka\kafka_2.13-3.9.1\libs\commons-lang3-3.12.0.jar";"C:\kafka\kafka_2.13-3.9.1\libs\commons-logging-1.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\commons-validator-1.7.jar";"C:\kafka\kafka_2.13-3.9.1\libs\connect-api-3.9.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\connect-basic-auth-extension-3.9.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\connect-file-3.9.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\connect-json-3.9.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\connect-mirror-3.9.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\connect-mirror-client-3.9.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\connect-runtime-3.9.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\connect-transforms-3.9.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\error_prone_annotations-2.10.0.jar";"C:\kafka\kafka_2.13-3.9.1\libs\hk2-api-2.6.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\hk2-locator-2.6.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\hk2-utils-2.6.1.jar";"C:\kafka\kafka_2.13-3.9.1\libs\jackson-annotations-2.16.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\jackson-core-2.16.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\jackson-databind-2.16.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\jackson-dataformat-csv-2.16.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\jackson-datatype-jdk8-2.16.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\jackson-jaxrs-base-2.16.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\jackson-jaxrs-json-provider-2.16.2.jar";"C:\kafka\kafka_2.13-3.9.1\libs\jackson-module-afterburner-2.16.2.jar";"C:\kafka\ka
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Python313\Scripts\;C:\Program Files\Python313\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\system32\Wbem;C:\windows\system32;C:\windows;C:\windows\system32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files\HP\HP One Agent;E:\;C:\\windows\\System32;C:\;C:\PYTHON;C:\Users\khemn\AppData\Roaming\Python\Python313\Scripts;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;c:\Users\khemn\AppData\Local\Programs\cursor\resources\app\bin;C:\Program Files\nodejs\;C:\Users\khemn\Downloads\jdk-24_windows-x64_bin.exe;C:\Program Files\Git\cmd;%JAVA_HOME%\bin;C:\Program Files\jdk-11.0.28+6\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Python313\Scripts\;C:\Program Files\Python313\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\system32\Wbem;C:\windows\system32;C:\windows;C:\windows\system32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files\HP\HP One Agent;E:\;C:\\windows\\System32;C:\;C:\PYTHON;C:\Users\khemn\AppData\Roaming\Python\Python313\Scripts;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;c:\Users\khemn\AppData\Local\Programs\cursor\resources\app\bin;C:\Program Files\nodejs\;C:\Users\khemn\Downloads\jdk-24_windows-x64_bin.exe;C:\Program Files\Git\cmd;C:\Program Files\jdk-11.0.28+6\bin;C:\Program Files\jdk-11.0.28+6\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Python313\Scripts\;C:\Program Files\Python313\;C:\WINDOWS\system32;C:\WI;C:\Users\khemn\AppData\Local\Programs\cursor\resources\app\bin
+USERNAME=khemn
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+TMP=C:\Users\khemn\AppData\Local\Temp
+TEMP=C:\Users\khemn\AppData\Local\Temp
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 11 , 64 bit Build 26100 (10.0.26100.5074)
+OS uptime: 11 days 10:46 hours
+Hyper-V role detected
+
+CPU:total 12 (initial active 12) (6 cores per cpu, 2 threads per core) family 6 model 154 stepping 3 microcode 0x434, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx, sha, fma
+
+Memory: 4k page, system-wide physical 7860M (955M free)
+TotalPageFile size 15651M (AvailPageFile size 0M)
+current process WorkingSet (physical memory assigned to process): 49M, peak: 49M
+current process commit charge ("private bytes"): 1128M, peak: 1128M
+
+vm_info: OpenJDK 64-Bit Server VM (11.0.28+6) for windows-amd64 JRE (11.0.28+6), built on Jul 16 2025 11:20:51 by "" with MS VC++ 17.7 (VS2022)
+
+END.
